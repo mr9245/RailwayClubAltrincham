@@ -1260,9 +1260,9 @@
         <p>Don&rsquo;t forget to renew your annual membership for 2027.</p>
       </div>
       <div class="news-item">
-        <span class="news-date">December</span>
-        <h3>Xmas Raffle Night</h3>
-        <p>Xmas raffle night in December. Details to follow.</p>
+        <span class="news-date">Thursday 17 December</span>
+        <h3>Xmas Draw</h3>
+        <p>The Xmas Draw is from 8pm on Thursday, 17 December.</p>
       </div>
       <div class="news-item">
         <span class="news-date">Tickets on sale</span>
@@ -1568,7 +1568,7 @@
                         <tr><td>Wednesday</td><td>6pm &ndash; 11pm</td></tr>
                         <tr><td>Thursday</td><td>6pm &ndash; 11pm</td></tr>
                         <tr><td>Friday</td><td>4pm &ndash; 11pm</td></tr>
-                        <tr><td>Saturday</td><td>12pm &ndash; 11pm</td></tr>
+                        <tr><td>Saturday</td><td>4pm &ndash; 11pm</td></tr>
                         <tr><td>Sunday</td><td>12pm &ndash; 7pm</td></tr>
                     </table>
                 </div>
@@ -1607,7 +1607,7 @@
 
             <div class="form-group">
               <label for="f-phone">Phone number *</label>
-              <input type="tel" id="f-phone" name="phone" placeholder="07000 000000" required>
+              <input type="tel" id="f-phone" name="phone" placeholder="07000 000000" inputmode="numeric" autocomplete="tel" maxlength="15" pattern="[0-9 ]{10,15}" title="Please enter your phone number using numbers only" required>
             </div>
 
             <div class="form-group">
@@ -1728,12 +1728,24 @@
   const statusEl = document.getElementById('form-status');
   const submitBtn = document.getElementById('submit-btn');
 
+  // Phone: numbers (and spaces) only
+  const phoneEl = document.getElementById('f-phone');
+  phoneEl.addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9 ]/g, '');
+  });
+
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    if (!form.name.value.trim() || !form.email.value.trim() || !form.phone.value.trim() || !form.reason.value || !form.message.value.trim() || !form.preferred_date.value.trim()) {
+    if (!form.name.value.trim() || !form.email.value.trim() || !form.phone.value.trim() || !form.reason.value || !form.message.value.trim()) {
       statusEl.className = 'form-status error';
       statusEl.textContent = 'Please fill in all required fields (marked with *).';
+      return;
+    }
+
+    if (form.phone.value.replace(/\D/g, '').length < 10) {
+      statusEl.className = 'form-status error';
+      statusEl.textContent = 'Please enter a valid phone number (numbers only).';
       return;
     }
 
@@ -1751,7 +1763,8 @@
 
       if (res.ok) {
         statusEl.className = 'form-status success';
-        statusEl.textContent = '✓ Thank you! Your enquiry has been sent. We\'ll be in touch shortly.';
+        statusEl.innerHTML = '<strong style="display:block;font-size:1rem;margin-bottom:0.3rem;">✓ Thank you for your enquiry!</strong>We\u2019ve received your message and aim to get back to you within 48 hours.';
+        statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         form.reset();
       } else {
         const data = await res.json();
@@ -1881,7 +1894,12 @@
       <p>Our bowling green is available to members throughout the season. We have teams competing in local leagues and run regular club competitions. New members of all abilities are warmly welcomed - if you've never bowled before, someone will always be happy to show you the ropes.</p>
 
       <h3>League Links</h3>
-      <p>Links to our bowling league tables and fixtures will be added here shortly. Check back soon or ask at the bar for the latest information.</p>
+      <p>Follow our teams&rsquo; results and see the latest league tables:</p>
+      <ul>
+        <li><a href="https://www.cgleague.co.uk/tebl/tables.php" target="_blank" rel="noopener" style="color:var(--rail-red);">Trafford Evening Bowling League</a></li>
+        <li><a href="https://www.cgleague.co.uk/timperley/tables.php" target="_blank" rel="noopener" style="color:var(--rail-red);">Timperley &amp; District Veterans&rsquo; Bowling League</a></li>
+        <li><a href="https://www.cgleague.co.uk/knutsford/tables.php" target="_blank" rel="noopener" style="color:var(--rail-red);">Knutsford Bowling League</a></li>
+      </ul>
 
       <h3>Get Involved</h3>
       <p>If you're interested in joining the bowling section or finding out more, pop in and speak to a member of the team, or use the <a href="#contact" style="color:var(--rail-red);">Contact Us</a> form and we'll be in touch.</p>
@@ -1905,7 +1923,7 @@
 	  <p>Our team represents the Railway Club in league competition, bringing together players who enjoy the challenge, camaraderie and friendly competition that snooker offers.</p>
 
       <h3>Find Out More</h3>
-      <p>For league information, fixtures, results and other updates, visit the official <a href="https://www.leaguesnooker.co.uk/league/online-snooker.asp?DivisionID=3724&seasonid=1612&leagueid=121">Urmston & District Snooker League Website</a></p>
+      <p>For league information, fixtures, results and other updates, visit the official <a href="https://www.leaguesnooker.co.uk/league/online-snooker.asp?DivisionID=3724&seasonid=1612&leagueid=121" target="_blank" rel="noopener" style="color:var(--rail-red);">Urmston & District Snooker League Website</a></p>
 
 	  <p>If you're interested in playing snooker or finding out more abiout the team, feel free to <a href="#contact" style="color:var(--rail-red);">get in touch</a>.</p>
     </div>
