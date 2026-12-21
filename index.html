@@ -816,6 +816,60 @@
     .event-card-span2 { grid-column: auto; }
   }
 
+  /* EVENT POSTERS (Bingo, New Year's Eve) */
+  .event-posters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .poster-card {
+    border: 1px solid var(--cream-dark);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    transition: border-color 0.2s;
+  }
+
+  .poster-card:hover { border-color: var(--rail-gold); }
+
+  .poster-thumb {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: zoom-in;
+    position: relative;
+    display: block;
+  }
+
+  .poster-thumb img { width: 100%; height: auto; display: block; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+
+  .poster-thumb span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rail-red);
+    text-align: center;
+  }
+
+  .poster-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.3rem; }
+  .poster-when { color: var(--rail-red); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 0.6rem; }
+  .poster-body p { color: var(--mid); font-size: 0.88rem; line-height: 1.65; margin-bottom: 0.5rem; }
+
+  .poster-lightbox { position: relative; width: min(92vw, 560px); }
+  .poster-lightbox img { width: 100%; max-height: 90vh; object-fit: contain; display: block; background: var(--white); }
+  .poster-lightbox .pp-close { position: absolute; top: 8px; right: 8px; background: var(--charcoal); }
+
+  @media (max-width: 820px) {
+    .event-posters { grid-template-columns: 1fr; }
+    .poster-card { grid-template-columns: 130px 1fr; gap: 1rem; padding: 1.2rem; }
+  }
+
   /* SPONSOR ENQUIRY NOTE */
   .sponsor-note {
     margin-top: 2rem;
@@ -1250,9 +1304,9 @@
     <div class="news-label">📢 Club News</div>
     <div class="news-items">
       <div class="news-item">
-        <span class="news-date">Sunday 13 December</span>
-        <h3>EGM &ndash; New Chairman</h3>
-        <p>EGM meeting to elect a new chairman is on Sunday, 13 December.</p>
+        <span class="news-date">Update</span>
+        <h3>EGM</h3>
+        <p>The EGM elected a new chairman and a new treasurer.</p>
       </div>
       <div class="news-item">
         <span class="news-date">Reminder</span>
@@ -1260,9 +1314,9 @@
         <p>Don&rsquo;t forget to renew your annual membership for 2027.</p>
       </div>
       <div class="news-item">
-        <span class="news-date">Thursday 17 December</span>
+        <span class="news-date">Update</span>
         <h3>Xmas Draw</h3>
-        <p>The Xmas Draw is from 8pm on Thursday, 17 December.</p>
+        <p>The Xmas Draw night raised &pound;536.00 for Moya Cole Hospice.</p>
       </div>
       <div class="news-item">
         <span class="news-date">Tickets on sale</span>
@@ -1448,6 +1502,34 @@
         <div class="event-icon">⚽</div>
         <h3>Football &amp; Sports</h3>
         <p>For sports fans, the club also shows football, golf, darts, cricket, Formula 1 and horse racing on our Sky, TNT and Amazon Prime sports channels.</p>
+      </div>
+    </div>
+
+    <div class="event-posters">
+      <div class="poster-card">
+        <button type="button" class="poster-thumb" data-full="images/new-years-eve.jpg" data-alt="New Year's Eve Party poster" aria-label="Enlarge the New Year's Eve Party poster">
+          <img src="images/new-years-eve.jpg" alt="New Year's Eve Party poster">
+          <span>Click to enlarge</span>
+        </button>
+        <div class="poster-body">
+          <h3>New Year&rsquo;s Eve Party</h3>
+          <p class="poster-when">Thursday 31 December 2026 &middot; Doors open 7.30pm</p>
+          <p>Join us to see in the New Year. Tickets are &pound;10 and on sale behind the bar.</p>
+          <p>Our resident DJ will be playing, and you&rsquo;re welcome to bring your own party food or buffet.</p>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <button type="button" class="poster-thumb" data-full="images/bingo-night.jpg" data-alt="Bingo Night poster" aria-label="Enlarge the Bingo Night poster">
+          <img src="images/bingo-night.jpg" alt="Bingo Night poster">
+          <span>Click to enlarge</span>
+        </button>
+        <div class="poster-body">
+          <h3>Bingo Night</h3>
+          <p class="poster-when">Every Tuesday evening from 8pm &middot; All members welcome</p>
+          <p>Come along for a fun evening of bingo, Play Your Cards Right, good company and prizes.</p>
+          <p>Books &pound;12, Joe 90 tickets &pound;1. Play Your Cards Right: one strip per person is free, single flyer &pound;2.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1997,5 +2079,29 @@
   });
 </script>
 
+<!-- POSTER LIGHTBOX -->
+<div class="pp-overlay" id="poster-overlay" role="dialog" aria-modal="true" aria-label="Poster">
+  <div class="poster-lightbox">
+    <button class="pp-close" id="poster-close" aria-label="Close">&times;</button>
+    <img id="poster-img" src="" alt="">
+  </div>
+</div>
+
+<script>
+  (function() {
+    const overlay = document.getElementById('poster-overlay');
+    const img = document.getElementById('poster-img');
+    const closeBtn = document.getElementById('poster-close');
+    if (!overlay || !img || !closeBtn) return;
+    function openPoster(src, alt) { img.src = src; img.alt = alt; overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closePoster() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.poster-thumb').forEach(function(b) {
+      b.addEventListener('click', function() { openPoster(b.dataset.full, b.dataset.alt); });
+    });
+    closeBtn.addEventListener('click', closePoster);
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) closePoster(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closePoster(); });
+  })();
+</script>
 </body>
 </html>
